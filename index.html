@@ -10,12 +10,12 @@
 <meta property="og:image" content="cover1.jpg">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;900&family=Poppins:wght@600;800&family=Noto+Sans+Devanagari:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0618;--ink:#fff;--mut:#b9afd6;--v:#7c3aed;--p:#ff40a0;--o:#ff9e3c;--y:#ffe86e;--c:#4be3ff;--card:#150d2b;--line:rgba(255,255,255,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 400px at 85% 5%,rgba(255,64,160,.28),transparent 60%),radial-gradient(700px 500px at 5% 30%,rgba(124,58,237,.35),transparent 60%),radial-gradient(500px 400px at 70% 90%,rgba(255,158,60,.18),transparent 60%);pointer-events:none;z-index:-1}
 .grad{background:linear-gradient(90deg,#9b6bff,var(--p),var(--o));-webkit-background-clip:text;background-clip:text;color:transparent}
 a{color:inherit;text-decoration:none}
@@ -97,23 +97,41 @@ footer{border-top:1px solid var(--line);padding:34px 0 50px;color:var(--mut);fon
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 .reveal{opacity:0;transform:translateY(30px);transition:.7s}.reveal.in{opacity:1;transform:none}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.phones{height:560px;max-width:420px;margin:0 auto;width:100%}.phone{width:230px}.navl{display:none}.c1,.c2,.c3,.c4,.c5{grid-column:span 6}.follow img.t{display:none}}
+
+.lang{display:flex;gap:4px;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:4px}
+.lang button{border:0;background:transparent;color:var(--mut);font:800 12px Inter,sans-serif;padding:7px 11px;border-radius:999px;cursor:pointer}
+.lang button.on{background:linear-gradient(90deg,var(--v),var(--p));color:#fff}
+.nr{display:flex;gap:12px;align-items:center}
+.quiz{margin-top:36px;background:var(--card);border:1px solid var(--line);border-radius:32px;padding:34px;max-width:780px}
+.qtop{display:flex;justify-content:space-between;font-weight:800;color:var(--mut);font-size:14px;margin-bottom:10px}
+.bar{height:8px;background:rgba(255,255,255,.08);border-radius:8px;overflow:hidden;margin-bottom:24px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--p),var(--o));transition:.4s}
+.q{font-size:clamp(22px,3.4vw,32px);font-weight:900;letter-spacing:-.8px;line-height:1.2;margin-bottom:20px}
+.opts{display:grid;gap:12px}
+.opt{text-align:left;font:700 17px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.05);border:2px solid var(--line);border-radius:18px;padding:16px 18px;cursor:pointer;transition:.2s}
+.opt:hover:not([disabled]){transform:translateX(6px);border-color:var(--p)}
+.opt.ok{background:rgba(67,240,138,.18);border-color:#43f08a}.opt.no{background:rgba(255,80,100,.18);border-color:#ff5064}
+.exp{margin-top:16px;padding:14px 16px;border-radius:16px;background:rgba(255,232,110,.1);border:1px solid rgba(255,232,110,.3);font-weight:600;line-height:1.5;display:none}
+.quiz .btn{margin-top:20px}
+.res{text-align:center;padding:20px 0}.res big{font-size:84px;font-weight:900;display:block;line-height:1}.res p{color:var(--mut);font-weight:700;margin:12px 0 4px;font-size:18px}
+@media(max-width:900px){.nr .btn{display:none}.quiz{padding:22px}}
+.dv h1,.dv h2,.dv h3,.dv .q,.dv .logo{letter-spacing:0!important;line-height:1.18}.dv .opt,.dv .btn,.dv .lang button{font-family:Inter,"Noto Sans Devanagari",sans-serif}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#"><img src="icon.png" alt=""><span>toon<b class="grad">khabar</b></span></a>
-<div class="navl"><a href="#reels">Reels</a><a href="#cast">Gang</a><a href="#how">Kaise?</a></div>
-<a class="btn sm" href="https://instagram.com/toonkhabar.official" target="_blank" rel="noopener">Follow ✨</a>
+<div class="navl"><a href="#reels" data-t="nav1">Reels</a><a href="#quiz" data-t="nav_q">Quiz</a><a href="#cast" data-t="nav2">Gang</a><a href="#how" data-t="nav3">Kaise?</a></div>
+<div class="nr"><div class="lang" id="lang"><button data-l="hi">हिंदी</button><button data-l="hg">Hinglish</button><button data-l="en">EN</button></div><a class="btn sm" href="https://instagram.com/toonkhabar.official" target="_blank" rel="noopener" data-t="follow">Follow ✨</a></div>
 </div></nav>
 
 <main class="wrap">
 <div class="hero">
 <div>
-<div class="pill"><i></i> ROZ 5 NAYI REELS · 10 AM</div>
-<h1>Good news,<br><em>cartoon</em> <span class="grad">style.</span></h1>
-<p class="sub">Duniya ki sabse mazedar, sachchi aur khush kar dene wali khabrein — chhoti reels me, Hinglish me. Dekho. Hanso. Seekho. 🧠</p>
-<div class="cta"><a class="btn" href="https://instagram.com/toonkhabar.official" target="_blank" rel="noopener">@toonkhabar.official ↗</a><a class="btn ghost" href="#reels">Reels dekho ▶</a></div>
-<div class="stats"><div><b>5</b><span>reels roz</span></div><div><b>60s</b><span>se kam</span></div><div><b>100%</b><span>kid-safe</span></div></div>
+<div class="pill"><i></i> <span data-t="pill">ROZ 5 NAYI REELS · 10 AM</span></div>
+<h1 data-t="h1" data-html>Good news,<br><em>cartoon</em> <span class="grad">style.</span></h1>
+<p class="sub" data-t="sub">Duniya ki sabse mazedar, sachchi aur khush kar dene wali khabrein — chhoti reels me, Hinglish me. Dekho. Hanso. Seekho. 🧠</p>
+<div class="cta"><a class="btn" href="https://instagram.com/toonkhabar.official" target="_blank" rel="noopener">@toonkhabar.official ↗</a><a class="btn ghost" href="#reels" data-t="seereels">Reels dekho ▶</a><a class="btn ghost" href="#quiz" data-t="playquiz">Quiz khelo 🎯</a></div>
+<div class="stats"><div><b>5</b><span data-t="st1">reels roz</span></div><div><b>60s</b><span data-t="st2">se kam</span></div><div><b>100%</b><span data-t="st3">kid-safe</span></div></div>
 </div>
 <div class="phones">
 <span class="sticker s3">GOOD NEWS ONLY 🌈</span>
@@ -129,58 +147,101 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <main class="wrap">
 <section id="why" class="reveal">
-<div class="k">KYUN TOON KHABAR?</div>
-<h2>News, par <span class="grad">boring</span> nahi.</h2>
+<div class="k" data-t="k1">KYUN TOON KHABAR?</div>
+<h2 data-t="h2a" data-html>News, par <span class="grad">boring</span> nahi.</h2>
 <div class="bento">
-<div class="cell c1"><span class="em">🎬</span><h3>Reels jo scroll rok dein</h3><p>Anime-style characters, funny twist aur ek solid hook — pehle 3 second me hi maza.</p></div>
-<div class="cell c2"><span class="em">🌟</span><h3>Sirf good news</h3><p>Koi darawni khabar nahi. Science, sports, animals, kindness aur bachchon ki jeet.</p></div>
-<div class="cell c3"><span class="em">🧠</span><h3>Roz ek seekh</h3><p>Har reel ke end me "Aaj humne seekha" — chhota, simple, yaad rehne wala.</p></div>
-<div class="cell c4"><span class="em">🗣️</span><h3>Saaf Hinglish voice</h3><p>Aisi bhasha jo bachche aur mummy-papa dono samjhein.</p></div>
-<div class="cell c5"><span class="em">🎭</span><h3>Roz naye characters</h3><p>10 alag dost, har kahani me nayi team.</p></div>
+<div class="cell c1"><span class="em">🎬</span><h3 data-t="b1t">Reels jo scroll rok dein</h3><p data-t="b1p">Anime-style characters, funny twist aur ek solid hook — pehle 3 second me hi maza.</p></div>
+<div class="cell c2"><span class="em">🌟</span><h3 data-t="b2t">Sirf good news</h3><p data-t="b2p">Koi darawni khabar nahi. Science, sports, animals, kindness aur bachchon ki jeet.</p></div>
+<div class="cell c3"><span class="em">🧠</span><h3 data-t="b3t">Roz ek seekh</h3><p data-t="b3p">Har reel ke end me "Aaj humne seekha" — chhota, simple, yaad rehne wala.</p></div>
+<div class="cell c4"><span class="em">🗣️</span><h3 data-t="b4t">Saaf Hinglish voice</h3><p data-t="b4p">Aisi bhasha jo bachche aur mummy-papa dono samjhein.</p></div>
+<div class="cell c5"><span class="em">🎭</span><h3 data-t="b5t">Roz naye characters</h3><p data-t="b5p">10 alag dost, har kahani me nayi team.</p></div>
 </div>
 </section>
 
 <section id="reels" class="reveal">
-<div class="k">LATEST DROPS</div>
-<h2>Aaj kya <span class="grad">chal raha</span> hai</h2>
+<div class="k" data-t="k2">LATEST DROPS</div>
+<h2 data-t="h2b" data-html>Aaj kya <span class="grad">chal raha</span> hai</h2>
 <div class="reels">
 <div class="reel"><div class="v"><span class="tag">SPACE</span><video src="reel1.mp4" poster="cover1.jpg" controls playsinline preload="none"></video></div><div class="m"><b>Bharat Ke Chhote Star Scientists!</b><span>Junior Astronomy Olympiad · 5 medal 🏅</span></div></div>
 <div class="reel"><div class="v"><span class="tag">SPORTS</span><video src="reel2.mp4" poster="cover2.jpg" controls playsinline preload="none"></video></div><div class="m"><b>Robot Umpire Aa Gaya!</b><span>Fair play ka maza ⚽</span></div></div>
-<div class="reel"><div class="soon"><big>⏳</big>Kal subah 10 baje<br>5 nayi reels drop hongi</div></div>
+<div class="reel"><div class="soon"><big>⏳</big><span data-t="soon" data-html>Kal subah 10 baje<br>5 nayi reels drop hongi</span></div></div>
 </div>
 </section>
 
+<section id="quiz" class="reveal">
+<div class="k" data-t="qk">AAJ KA QUIZ</div>
+<h2 data-t="qh" data-html>Kitna <span class="grad">seekha?</span> 🎯</h2>
+<div class="quiz" id="quiz-box"></div>
+</section>
+
 <section id="cast" class="reveal">
-<div class="k">THE GANG</div>
-<h2>Milo apne <span class="grad">dosto</span> se</h2>
+<div class="k" data-t="k3">THE GANG</div>
+<h2 data-t="h2c" data-html>Milo apne <span class="grad">dosto</span> se</h2>
 <div class="cast" id="cast-list"></div>
 </section>
 
 <section id="how" class="reveal">
-<div class="k">KAISE KAAM KARTA HAI</div>
-<h2>3 step. <span class="grad">Bas.</span></h2>
+<div class="k" data-t="k4">KAISE KAAM KARTA HAI</div>
+<h2 data-t="h2d" data-html>3 step. <span class="grad">Bas.</span></h2>
 <div class="steps">
-<div class="st"><b class="grad">01</b><h4>Khabar dhundho</h4><p>Roz subah asli, bharosemand sources se kid-friendly good news.</p></div>
-<div class="st"><b class="grad">02</b><h4>Cartoon bana do</h4><p>Hasi-mazaak wali chhoti kahani, characters ki awaaz me.</p></div>
-<div class="st"><b class="grad">03</b><h4>10 baje reel drop</h4><p>Instagram par @toonkhabar.official — dekho, share karo, seekho.</p></div>
+<div class="st"><b class="grad">01</b><h4 data-t="s1t">Khabar dhundho</h4><p data-t="s1p">Roz subah asli, bharosemand sources se kid-friendly good news.</p></div>
+<div class="st"><b class="grad">02</b><h4 data-t="s2t">Cartoon bana do</h4><p data-t="s2p">Hasi-mazaak wali chhoti kahani, characters ki awaaz me.</p></div>
+<div class="st"><b class="grad">03</b><h4 data-t="s3t">10 baje reel drop</h4><p data-t="s3p">Instagram par @toonkhabar.official — dekho, share karo, seekho.</p></div>
 </div>
 </section>
 
 <div class="follow reveal">
 <img class="t f1" src="veer.png" alt=""><img class="t f2" src="meera.png" alt="">
-<h2>Kal phir milenge! 👋</h2>
-<p>Roz ki good news miss mat karo. Follow karo aur dosto ko bhejo.</p>
+<h2 data-t="fh">Kal phir milenge! 👋</h2>
+<p data-t="fp">Roz ki good news miss mat karo. Follow karo aur dosto ko bhejo.</p>
 <a class="btn" href="https://instagram.com/toonkhabar.official" target="_blank" rel="noopener">Follow @toonkhabar.official ↗</a>
 </div>
 </main>
 
-<footer><div class="wrap"><div class="logo"><img src="icon.png" alt=""><span>toon<b class="grad">khabar</b></span></div><div>UDx Nexus presents · © 2026 Toon Khabar</div><div>Made with ♥ for curious kids</div></div></footer>
+<footer><div class="wrap"><div class="logo"><img src="icon.png" alt=""><span>toon<b class="grad">khabar</b></span></div><div>UDx Nexus presents · © 2026 Toon Khabar</div><div><span data-t="made">Made with ♥ for curious kids</span></div></div></footer>
 
 <script>
 const words=["GOOD NEWS","SCIENCE","SPORTS","ANIMALS","KINDNESS","SPACE","INVENTIONS","INDIA PROUD","SEEKHO","HANSO"];
 document.getElementById('mq').innerHTML=[...words,...words,...words,...words].map(w=>'<span>'+w+' ✦</span>').join('');
-const cast=[["Veer","Josh se bhara"],["Rani","Sabse smart"],["Gadget","Robot dost"],["Golu","Masti king"],["Meera","Curious queen"],["Chhotu","Mini robot"],["Chintu","Original hero"],["Pari","Sweet genius"],["Bholu","Robot buddy"],["News Tota","Reporter parrot"]];
-document.getElementById('cast-list').innerHTML=cast.map(([n,t])=>`<div class="ch"><img src="${n.toLowerCase().replace(' ','_')}.png" alt="${n}" loading="lazy"><b>${n}</b><span>${t}</span></div>`).join('');
+const T={
+hg:{nav1:"Reels",nav_q:"Quiz",nav2:"Gang",nav3:"Kaise?",follow:"Follow ✨",pill:"ROZ 5 NAYI REELS · 10 AM",h1:"Good news,<br><em>cartoon</em> <span class=\"grad\">style.</span>",sub:"Duniya ki sabse mazedar, sachchi aur khush kar dene wali khabrein — chhoti reels me, Hinglish me. Dekho. Hanso. Seekho. 🧠",seereels:"Reels dekho ▶",playquiz:"Quiz khelo 🎯",st1:"reels roz",st2:"se kam",st3:"kid-safe",k1:"KYUN TOON KHABAR?",h2a:"News, par <span class=\"grad\">boring</span> nahi.",b1t:"Reels jo scroll rok dein",b1p:"Anime-style characters, funny twist aur ek solid hook — pehle 3 second me hi maza.",b2t:"Sirf good news",b2p:"Koi darawni khabar nahi. Science, sports, animals, kindness aur bachchon ki jeet.",b3t:"Roz ek seekh",b3p:"Har reel ke end me \"Aaj humne seekha\" — chhota, simple, yaad rehne wala.",b4t:"Saaf Hinglish voice",b4p:"Aisi bhasha jo bachche aur mummy-papa dono samjhein.",b5t:"Roz naye characters",b5p:"10 alag dost, har kahani me nayi team.",k2:"LATEST DROPS",h2b:"Aaj kya <span class=\"grad\">chal raha</span> hai",soon:"Kal subah 10 baje<br>5 nayi reels drop hongi",qk:"AAJ KA QUIZ",qh:"Kitna <span class=\"grad\">seekha?</span> 🎯",k3:"THE GANG",h2c:"Milo apne <span class=\"grad\">dosto</span> se",k4:"KAISE KAAM KARTA HAI",h2d:"3 step. <span class=\"grad\">Bas.</span>",s1t:"Khabar dhundho",s1p:"Roz subah asli, bharosemand sources se kid-friendly good news.",s2t:"Cartoon bana do",s2p:"Hasi-mazaak wali chhoti kahani, characters ki awaaz me.",s3t:"10 baje reel drop",s3p:"Instagram par @toonkhabar.official — dekho, share karo, seekho.",fh:"Kal phir milenge! 👋",fp:"Roz ki good news miss mat karo. Follow karo aur dosto ko bhejo.",made:"Made with ♥ for curious kids",
+ q_of:"Sawaal",q_next:"Agla sawaal →",q_see:"Score dekho 🏆",q_again:"Phir se khelo ↻",q_score:"Aapka score",q_good:"Wah! Aap to scientist ho! 🌟",q_mid:"Badhiya! Thoda aur seekhte rahein 💪",q_low:"Koi baat nahi, reels dekho aur phir try karo! 🎬",q_right:"Sahi jawab! ✅ ",q_wrong:"Oops! ❌ "},
+hi:{nav1:"रील्स",nav_q:"क्विज़",nav2:"गैंग",nav3:"कैसे?",follow:"फ़ॉलो ✨",pill:"रोज़ 5 नई रील्स · सुबह 10 बजे",h1:"गुड न्यूज़,<br><em>कार्टून</em> <span class=\"grad\">स्टाइल।</span>",sub:"दुनिया की सबसे मज़ेदार, सच्ची और खुश कर देने वाली ख़बरें — छोटी रील्स में, आसान हिंदी में। देखो। हँसो। सीखो। 🧠",seereels:"रील्स देखो ▶",playquiz:"क्विज़ खेलो 🎯",st1:"रील्स रोज़",st2:"से कम",st3:"बच्चों के लिए सुरक्षित",k1:"टून ख़बर क्यों?",h2a:"न्यूज़, पर <span class=\"grad\">बोरिंग</span> नहीं।",b1t:"रील्स जो स्क्रॉल रोक दें",b1p:"एनीमे-स्टाइल किरदार, मज़ेदार ट्विस्ट और दमदार शुरुआत — पहले 3 सेकंड में ही मज़ा।",b2t:"सिर्फ़ गुड न्यूज़",b2p:"कोई डरावनी ख़बर नहीं। साइंस, खेल, जानवर, अच्छाई और बच्चों की जीत।",b3t:"रोज़ एक सीख",b3p:"हर रील के अंत में \"आज हमने सीखा\" — छोटा, आसान, याद रहने वाला।",b4t:"साफ़ हिंदी आवाज़",b4p:"ऐसी भाषा जो बच्चे और मम्मी-पापा दोनों समझें।",b5t:"रोज़ नए किरदार",b5p:"10 अलग दोस्त, हर कहानी में नई टीम।",k2:"ताज़ा रील्स",h2b:"आज क्या <span class=\"grad\">चल रहा</span> है",soon:"कल सुबह 10 बजे<br>5 नई रील्स आएँगी",qk:"आज का क्विज़",qh:"कितना <span class=\"grad\">सीखा?</span> 🎯",k3:"हमारी गैंग",h2c:"मिलो अपने <span class=\"grad\">दोस्तों</span> से",k4:"यह कैसे काम करता है",h2d:"3 स्टेप। <span class=\"grad\">बस।</span>",s1t:"ख़बर ढूँढो",s1p:"रोज़ सुबह भरोसेमंद स्रोतों से बच्चों के लिए अच्छी ख़बर।",s2t:"कार्टून बनाओ",s2p:"हँसी-मज़ाक वाली छोटी कहानी, किरदारों की आवाज़ में।",s3t:"10 बजे रील आती है",s3p:"इंस्टाग्राम पर @toonkhabar.official — देखो, शेयर करो, सीखो।",fh:"कल फिर मिलेंगे! 👋",fp:"रोज़ की गुड न्यूज़ मिस मत करो। फ़ॉलो करो और दोस्तों को भेजो।",made:"जिज्ञासु बच्चों के लिए ♥ से बनाया",
+ q_of:"सवाल",q_next:"अगला सवाल →",q_see:"स्कोर देखो 🏆",q_again:"फिर से खेलो ↻",q_score:"आपका स्कोर",q_good:"वाह! आप तो साइंटिस्ट हो! 🌟",q_mid:"बढ़िया! थोड़ा और सीखते रहो 💪",q_low:"कोई बात नहीं, रील्स देखो और फिर कोशिश करो! 🎬",q_right:"सही जवाब! ✅ ",q_wrong:"ओह! ❌ "},
+en:{nav1:"Reels",nav_q:"Quiz",nav2:"The Gang",nav3:"How?",follow:"Follow ✨",pill:"5 NEW REELS DAILY · 10 AM",h1:"Good news,<br><em>cartoon</em> <span class=\"grad\">style.</span>",sub:"The most fun, true and happy news from around the world — in short reels for kids. Watch. Laugh. Learn. 🧠",seereels:"Watch reels ▶",playquiz:"Play quiz 🎯",st1:"reels a day",st2:"or less",st3:"kid-safe",k1:"WHY TOON KHABAR?",h2a:"News, but <span class=\"grad\">never boring.</span>",b1t:"Reels that stop the scroll",b1p:"Anime-style characters, a funny twist and a strong hook — fun in the first 3 seconds.",b2t:"Only good news",b2p:"Nothing scary. Science, sports, animals, kindness and kids' wins.",b3t:"One lesson a day",b3p:"Every reel ends with \"Today we learned\" — short, simple, memorable.",b4t:"Clear voices",b4p:"Language that both kids and parents understand.",b5t:"New characters daily",b5p:"10 different friends, a new team in every story.",k2:"LATEST DROPS",h2b:"What's <span class=\"grad\">happening</span> today",soon:"Tomorrow at 10 AM<br>5 new reels drop",qk:"TODAY'S QUIZ",qh:"How much did you <span class=\"grad\">learn?</span> 🎯",k3:"THE GANG",h2c:"Meet your <span class=\"grad\">friends</span>",k4:"HOW IT WORKS",h2d:"3 steps. <span class=\"grad\">That's it.</span>",s1t:"Find the news",s1p:"Every morning, kid-friendly good news from trusted sources.",s2t:"Make it a cartoon",s2p:"A short, funny story told in the characters' voices.",s3t:"Reel drops at 10",s3p:"On Instagram @toonkhabar.official — watch, share, learn.",fh:"See you tomorrow! 👋",fp:"Don't miss the daily good news. Follow and share with friends.",made:"Made with ♥ for curious kids",
+ q_of:"Question",q_next:"Next question →",q_see:"See score 🏆",q_again:"Play again ↻",q_score:"Your score",q_good:"Wow! You're a scientist! 🌟",q_mid:"Nice! Keep learning 💪",q_low:"No worries, watch the reels and try again! 🎬",q_right:"Correct! ✅ ",q_wrong:"Oops! ❌ "}
+};
+const CAST_T={hg:{Veer:"Josh se bhara",Rani:"Sabse smart",Gadget:"Robot dost",Golu:"Masti king",Meera:"Curious queen",Chhotu:"Mini robot",Chintu:"Original hero",Pari:"Sweet genius",Bholu:"Robot buddy","News Tota":"Reporter parrot"},
+hi:{Veer:"जोश से भरा",Rani:"सबसे स्मार्ट",Gadget:"रोबोट दोस्त",Golu:"मस्ती किंग",Meera:"जिज्ञासु रानी",Chhotu:"मिनी रोबोट",Chintu:"असली हीरो",Pari:"प्यारी जीनियस",Bholu:"रोबोट बडी","News Tota":"रिपोर्टर तोता"},
+en:{Veer:"Full of josh",Rani:"The smartest",Gadget:"Robot buddy",Golu:"Fun king",Meera:"Curious queen",Chhotu:"Mini robot",Chintu:"The original hero",Pari:"Sweet genius",Bholu:"Robot pal","News Tota":"Reporter parrot"}};
+const QZ=[
+{q:{hg:"Junior Astronomy Olympiad (jisme Bharat ke bachchon ne medal jeete) kis desh me hua?",hi:"जूनियर एस्ट्रोनॉमी ओलंपियाड (जिसमें भारत के बच्चों ने मेडल जीते) किस देश में हुआ?",en:"In which country was the Junior Astronomy Olympiad where Indian kids won medals?"},o:{hg:["Thailand","Japan","Brazil","Egypt"],hi:["थाईलैंड","जापान","ब्राज़ील","मिस्र"],en:["Thailand","Japan","Brazil","Egypt"]},a:0,e:{hg:"Bharat ke bachchon ne Thailand me paanch medal jeete!",hi:"भारत के बच्चों ने थाईलैंड में पाँच मेडल जीते!",en:"Indian students won five medals in Thailand!"}},
+{q:{hg:"Bharat ke bachchon ne kul kitne medal jeete?",hi:"भारत के बच्चों ने कुल कितने मेडल जीते?",en:"How many medals did the Indian kids win?"},o:{hg:["2","5","10","1"],hi:["2","5","10","1"],en:["2","5","10","1"]},a:1,e:{hg:"Paanch medal — shabaash, chhote scientists! 🏅",hi:"पाँच मेडल — शाबाश, छोटे वैज्ञानिकों! 🏅",en:"Five medals — well done, young scientists! 🏅"}},
+{q:{hg:"Astronomy kis cheez ka vigyan hai?",hi:"एस्ट्रोनॉमी किस चीज़ का विज्ञान है?",en:"Astronomy is the science of what?"},o:{hg:["Taare, grah aur aasman","Samundar ki machhliyan","Pahadon ke patthar","Paudhe aur phool"],hi:["तारे, ग्रह और आसमान","समुद्र की मछलियाँ","पहाड़ों के पत्थर","पौधे और फूल"],en:["Stars, planets and the sky","Fish in the sea","Rocks on mountains","Plants and flowers"]},a:0,e:{hg:"Astronomy me hum taaron, grahon aur poore space ko samajhte hain.",hi:"एस्ट्रोनॉमी में हम तारों, ग्रहों और पूरे अंतरिक्ष को समझते हैं।",en:"In astronomy we study stars, planets and all of space."}},
+{q:{hg:"Hamare Solar System ka sabse paas wala taara kaunsa hai?",hi:"हमारे सौर मंडल का सबसे पास वाला तारा कौन सा है?",en:"Which star is closest to Earth?"},o:{hg:["Chaand","Sooraj","Mangal","Shukra"],hi:["चाँद","सूरज","मंगल","शुक्र"],en:["The Moon","The Sun","Mars","Venus"]},a:1,e:{hg:"Sooraj ek taara hai, aur hamari Earth ke sabse paas hai!",hi:"सूरज एक तारा है, और हमारी पृथ्वी के सबसे पास है!",en:"The Sun is a star, and the closest one to Earth!"}},
+{q:{hg:"Scientist banne ke liye sabse zaroori cheez kya hai?",hi:"वैज्ञानिक बनने के लिए सबसे ज़रूरी चीज़ क्या है?",en:"What matters most for becoming a scientist?"},o:{hg:["Sirf bada ghar","Sawaal poochna aur curiosity","Roz TV dekhna","Kabhi na seekhna"],hi:["सिर्फ़ बड़ा घर","सवाल पूछना और जिज्ञासा","रोज़ टीवी देखना","कभी न सीखना"],en:["A big house","Asking questions and curiosity","Watching TV all day","Never learning"]},a:1,e:{hg:"Aaj humne seekha: sawaal poochho, aap bhi scientist ban sakte ho!",hi:"आज हमने सीखा: सवाल पूछो, आप भी वैज्ञानिक बन सकते हो!",en:"Today we learned: keep asking questions and you can be a scientist too!"}}
+];
+let L="hg",qi=0,sc=0,ans=false;
+try{L=localStorage.getItem("tk_lang")||"hg"}catch(e){}
+function setLang(l){L=l;try{localStorage.setItem("tk_lang",l)}catch(e){}
+ document.documentElement.lang=l==="en"?"en":"hi";document.body.classList.toggle('dv',l==='hi');
+ document.querySelectorAll("[data-t]").forEach(el=>{const v=T[l][el.dataset.t];if(v!==undefined){if(el.hasAttribute("data-html"))el.innerHTML=v;else el.textContent=v}});
+ document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+ buildCast();renderQ()}
+function buildCast(){const cast=[["Veer"],["Rani"],["Gadget"],["Golu"],["Meera"],["Chhotu"],["Chintu"],["Pari"],["Bholu"],["News Tota"]];
+ document.getElementById('cast-list').innerHTML=cast.map(([n])=>`<div class="ch"><img src="${n.toLowerCase().replace(' ','_')}.png" alt="${n}" loading="lazy"><b>${n}</b><span>${CAST_T[L][n]}</span></div>`).join('')}
+function renderQ(){const box=document.getElementById('quiz-box'),t=T[L];
+ if(qi>=QZ.length){const p=sc/QZ.length;box.innerHTML=`<div class="res"><big class="grad">${sc}/${QZ.length}</big><p>${t.q_score}</p><p>${p>=.8?t.q_good:p>=.4?t.q_mid:t.q_low}</p><button class="btn" id="again">${t.q_again}</button></div>`;document.getElementById('again').onclick=()=>{qi=0;sc=0;ans=false;renderQ()};return}
+ const q=QZ[qi];
+ box.innerHTML=`<div class="qtop"><span>${t.q_of} ${qi+1}/${QZ.length}</span><span>⭐ ${sc}</span></div><div class="bar"><i style="width:${qi/QZ.length*100}%"></i></div><div class="q">${q.q[L]}</div><div class="opts">${q.o[L].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}</div><div class="exp" id="exp"></div><button class="btn" id="nx" style="display:none">${qi===QZ.length-1?t.q_see:t.q_next}</button>`;
+ ans=false;
+ box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(ans)return;ans=true;const i=+b.dataset.i,ok=i===q.a;if(ok)sc++;
+  box.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add('ok');else if(j===i)x.classList.add('no')});
+  const ex=document.getElementById('exp');ex.style.display='block';ex.textContent=(ok?t.q_right:t.q_wrong)+q.e[L];
+  const nx=document.getElementById('nx');nx.style.display='inline-flex';nx.onclick=()=>{qi++;renderQ()}})}
+document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(L);
+
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
