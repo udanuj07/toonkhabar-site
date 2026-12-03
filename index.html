@@ -135,8 +135,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </div>
 <div class="phones">
 <span class="sticker s3">GOOD NEWS ONLY 🌈</span>
-<div class="phone p1"><video src="reel1.mp4" poster="cover1.jpg" autoplay muted loop playsinline></video></div>
-<div class="phone p2"><video src="reel2.mp4" poster="cover2.jpg" autoplay muted loop playsinline></video></div>
+<div class="phone p1"><video id="h1" src="reel1.mp4" poster="cover1.jpg" autoplay muted loop playsinline></video></div>
+<div class="phone p2"><video id="h2" src="reel2.mp4" poster="cover2.jpg" autoplay muted loop playsinline></video></div>
 <span class="sticker s1">Seekho kuch naya 💡</span>
 <span class="sticker s2">No boring news 🚫</span>
 </div>
@@ -161,11 +161,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section id="reels" class="reveal">
 <div class="k" data-t="k2">LATEST DROPS</div>
 <h2 data-t="h2b" data-html>Aaj kya <span class="grad">chal raha</span> hai</h2>
-<div class="reels">
-<div class="reel"><div class="v"><span class="tag">SPACE</span><video src="reel1.mp4" poster="cover1.jpg" controls playsinline preload="none"></video></div><div class="m"><b>Bharat Ke Chhote Star Scientists!</b><span>Junior Astronomy Olympiad · 5 medal 🏅</span></div></div>
-<div class="reel"><div class="v"><span class="tag">SPORTS</span><video src="reel2.mp4" poster="cover2.jpg" controls playsinline preload="none"></video></div><div class="m"><b>Robot Umpire Aa Gaya!</b><span>Fair play ka maza ⚽</span></div></div>
-<div class="reel"><div class="soon"><big>⏳</big><span data-t="soon" data-html>Kal subah 10 baje<br>5 nayi reels drop hongi</span></div></div>
-</div>
+<div class="reels" id="reels-grid"></div>
 </section>
 
 <section id="quiz" class="reveal">
@@ -221,7 +217,7 @@ const QZ=[
 {q:{hg:"Hamare Solar System ka sabse paas wala taara kaunsa hai?",hi:"हमारे सौर मंडल का सबसे पास वाला तारा कौन सा है?",en:"Which star is closest to Earth?"},o:{hg:["Chaand","Sooraj","Mangal","Shukra"],hi:["चाँद","सूरज","मंगल","शुक्र"],en:["The Moon","The Sun","Mars","Venus"]},a:1,e:{hg:"Sooraj ek taara hai, aur hamari Earth ke sabse paas hai!",hi:"सूरज एक तारा है, और हमारी पृथ्वी के सबसे पास है!",en:"The Sun is a star, and the closest one to Earth!"}},
 {q:{hg:"Scientist banne ke liye sabse zaroori cheez kya hai?",hi:"वैज्ञानिक बनने के लिए सबसे ज़रूरी चीज़ क्या है?",en:"What matters most for becoming a scientist?"},o:{hg:["Sirf bada ghar","Sawaal poochna aur curiosity","Roz TV dekhna","Kabhi na seekhna"],hi:["सिर्फ़ बड़ा घर","सवाल पूछना और जिज्ञासा","रोज़ टीवी देखना","कभी न सीखना"],en:["A big house","Asking questions and curiosity","Watching TV all day","Never learning"]},a:1,e:{hg:"Aaj humne seekha: sawaal poochho, aap bhi scientist ban sakte ho!",hi:"आज हमने सीखा: सवाल पूछो, आप भी वैज्ञानिक बन सकते हो!",en:"Today we learned: keep asking questions and you can be a scientist too!"}}
 ];
-let L="hg",qi=0,sc=0,ans=false;
+let QZ0=QZ;let L="hg",qi=0,sc=0,ans=false;
 try{L=localStorage.getItem("tk_lang")||"hg"}catch(e){}
 function setLang(l){L=l;try{localStorage.setItem("tk_lang",l)}catch(e){}
  document.documentElement.lang=l==="en"?"en":"hi";document.body.classList.toggle('dv',l==='hi');
@@ -241,6 +237,13 @@ function renderQ(){const box=document.getElementById('quiz-box'),t=T[L];
   const nx=document.getElementById('nx');nx.style.display='inline-flex';nx.onclick=()=>{qi++;renderQ()}})}
 document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 setLang(L);
+fetch('reels.json?v='+Date.now()).then(r=>r.json()).then(list=>{
+ const g=document.getElementById('reels-grid');
+ g.innerHTML=list.map(r=>`<div class="reel"><div class="v"><span class="tag">${r.tag}</span><video src="${r.video}" poster="${r.cover}" controls playsinline preload="none"></video></div><div class="m"><b>${r.title}</b><span>${r.date} · ${r.note}</span></div></div>`).join('')+`<div class="reel"><div class="soon"><big>⏳</big><span data-t="soon" data-html>${T[L].soon}</span></div></div>`;
+ if(list[0]){const h=document.getElementById('h1');h.src=list[0].video;h.poster=list[0].cover}
+ if(list[1]){const h=document.getElementById('h2');h.src=list[1].video;h.poster=list[1].cover}
+}).catch(()=>{});
+fetch('quiz.json?v='+Date.now()).then(r=>r.json()).then(q=>{if(q&&q.length){QZ.length=0;q.forEach(x=>QZ.push(x));qi=0;sc=0;renderQ()}}).catch(()=>{});
 
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));

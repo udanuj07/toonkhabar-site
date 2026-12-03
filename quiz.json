@@ -1,0 +1,167 @@
+[
+ {
+  "q": {
+   "hg": "Plas-Stick banane ke liye bachchon ne kis cheez ka istemal kiya?",
+   "hi": "प्लास-स्टिक बनाने के लिए बच्चों ने किस चीज़ का इस्तेमाल किया?",
+   "en": "What did the kids use to make Plas-Stick?"
+  },
+  "o": {
+   "hg": [
+    "Imli ke beej",
+    "Aam ki guthli",
+    "Kele ka chhilka",
+    "Nariyal ka paani"
+   ],
+   "hi": [
+    "इमली के बीज",
+    "आम की गुठली",
+    "केले का छिलका",
+    "नारियल का पानी"
+   ],
+   "en": [
+    "Tamarind seeds",
+    "Mango seeds",
+    "Banana peel",
+    "Coconut water"
+   ]
+  },
+  "a": 0,
+  "e": {
+   "hg": "Bekaar imli ke beej se biodegradable powder bana!",
+   "hi": "बेकार इमली के बीज से बायोडिग्रेडेबल पाउडर बना!",
+   "en": "A biodegradable powder was made from waste tamarind seeds!"
+  }
+ },
+ {
+  "q": {
+   "hg": "Helsinki Cup kis desh me hua?",
+   "hi": "हेलसिंकी कप किस देश में हुआ?",
+   "en": "In which country is the Helsinki Cup played?"
+  },
+  "o": {
+   "hg": [
+    "Finland",
+    "Peru",
+    "Nepal",
+    "Kenya"
+   ],
+   "hi": [
+    "फ़िनलैंड",
+    "पेरू",
+    "नेपाल",
+    "केन्या"
+   ],
+   "en": [
+    "Finland",
+    "Peru",
+    "Nepal",
+    "Kenya"
+   ]
+  },
+  "a": 0,
+  "e": {
+   "hg": "Minerva Academy ki U-14 team ne Finland me cup jeeta!",
+   "hi": "मिनर्वा एकेडमी की U-14 टीम ने फ़िनलैंड में कप जीता!",
+   "en": "Minerva Academy's U-14 team won the cup in Finland!"
+  }
+ },
+ {
+  "q": {
+   "hg": "Conservation Canines kaun hote hain?",
+   "hi": "कंज़र्वेशन कैनाइन्स कौन होते हैं?",
+   "en": "Who are the Conservation Canines?"
+  },
+  "o": {
+   "hg": [
+    "Prakriti bachane wale kutte",
+    "Rocket ke pilot",
+    "Cricket ke umpire",
+    "Samundar ke machhuare"
+   ],
+   "hi": [
+    "प्रकृति बचाने वाले कुत्ते",
+    "रॉकेट के पायलट",
+    "क्रिकेट के अंपायर",
+    "समुद्र के मछुआरे"
+   ],
+   "en": [
+    "Dogs that help protect nature",
+    "Rocket pilots",
+    "Cricket umpires",
+    "Ocean fishermen"
+   ]
+  },
+  "a": 0,
+  "e": {
+   "hg": "Ye kutte invasive mussels se ladne me madad karte hain.",
+   "hi": "ये कुत्ते इन्वेसिव मसल्स से लड़ने में मदद करते हैं।",
+   "en": "These dogs help fight invasive mussels."
+  }
+ },
+ {
+  "q": {
+   "hg": "Bharat ke kis rocket ne BlueBird Block-2 satellite ko orbit me pahunchaya?",
+   "hi": "भारत के किस रॉकेट ने ब्लूबर्ड ब्लॉक-2 सैटेलाइट को ऑर्बिट में पहुँचाया?",
+   "en": "Which Indian rocket put the BlueBird Block-2 satellite into orbit?"
+  },
+  "o": {
+   "hg": [
+    "LVM3",
+    "Cycle",
+    "Train",
+    "Boat"
+   ],
+   "hi": [
+    "LVM3",
+    "साइकिल",
+    "ट्रेन",
+    "नाव"
+   ],
+   "en": [
+    "LVM3",
+    "Bicycle",
+    "Train",
+    "Boat"
+   ]
+  },
+  "a": 0,
+  "e": {
+   "hg": "ISRO ke LVM3 rocket ne ye kamaal kiya.",
+   "hi": "इसरो के LVM3 रॉकेट ने ये कमाल किया।",
+   "en": "ISRO's LVM3 rocket did it."
+  }
+ },
+ {
+  "q": {
+   "hg": "Asli innovation kaise shuru hoti hai?",
+   "hi": "असली इनोवेशन कैसे शुरू होती है?",
+   "en": "How does real innovation begin?"
+  },
+  "o": {
+   "hg": [
+    "Samasya dekhkar uska hal sochne se",
+    "Sirf TV dekhne se",
+    "Kuch na karne se",
+    "Kisi ki copy karne se"
+   ],
+   "hi": [
+    "समस्या देखकर उसका हल सोचने से",
+    "सिर्फ़ टीवी देखने से",
+    "कुछ न करने से",
+    "किसी की कॉपी करने से"
+   ],
+   "en": [
+    "By spotting a problem and thinking of a solution",
+    "By only watching TV",
+    "By doing nothing",
+    "By copying others"
+   ]
+  },
+  "a": 0,
+  "e": {
+   "hg": "Aaj humne seekha: har problem me ek idea chhupa hota hai.",
+   "hi": "आज हमने सीखा: हर समस्या में एक आइडिया छुपा होता है।",
+   "en": "Today we learned: every problem hides an idea."
+  }
+ }
+]
